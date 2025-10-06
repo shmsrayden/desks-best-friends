@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>desk friends</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+  <style>
+    :root {
+      --primary-color: #ff3333;
+    }
+
+    body {
+      font-family: 'Calibri', sans-serif;
+      background-color: #0d0c1d;
+      color: #e5e7eb;
+      overflow-x: hidden;
+      transition: background-color 0.5s ease;
+    }
+
+    .title, .toggle-btn::after, .discord-tag, #intro h1 {
+      font-family: 'Calibri', sans-serif;
+    }
+
+    #intro {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #0d0c1d;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      cursor: pointer;
+      opacity: 1;
+      transition: opacity 1s ease-in-out;
+    }
+
+    #intro h1 {
+      font-size: 2rem;
+      color: var(--primary-color);
+      text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+      animation: pulse 1.5s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); opacity: 0.8; }
+      to { transform: scale(1.05); opacity: 1; }
+    }
+
+    #snow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 999;
+    }
+
+    #main-content {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    #particles-js {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #0d0c1d;
+      z-index: 1;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 10;
+      padding: 2rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      flex-grow: 1;
+    }
+
+    .section {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .content-container {
+      background: rgba(18, 17, 36, 0.9);
+      backdrop-filter: blur(8px);
+      padding: 2.5rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--primary-color) inset;
+      border: 2px solid var(--primary-color);
+      max-width: 600px;
+      margin: 4rem auto 2rem;
+      text-align: center;
+    }
+
+    .profile-img img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--primary-color);
+      box-shadow: 0 0 25px var(--primary-color);
+      margin-top: -80px;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--primary-color);
+      text-shadow: 0 0 5px var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .description {
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .discord-tag {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      padding: 0.5rem 0;
+      margin-bottom: 1rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .copyright {
+      font-size: 0.875rem;
+      opacity: 0.6;
+    }
+
+    .theme-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      background: rgba(13, 12, 29, 0.9);
+      z-index: 20;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .toggle-btn {
+      position: relative;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #4b5563;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .toggle-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .toggle-btn.active {
+      background: var(--primary-color);
+      box-shadow: 0 0 15px var(--primary-color), 0 0 5px #fff;
+      transform: scale(1.2);
+    }
+
+    .toggle-btn.active::after {
+      content: attr(title);
+      position: absolute;
+      top: 150%;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      color: var(--primary-color);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-shadow: 0 0 5px var(--primary-color);
+    }
+
+    .vk { --primary-color: #ff3333; }
+    .val { --primary-color: #00ffff; }
+    .reapsy { --primary-color: #00ff8c; }
+    .demise { --primary-color: #ff8c00; }
+    .fate { --primary-color: #ff007f; }
+    .lacks { --primary-color: #7f00ff; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .content-container {
+        padding: 2rem 1rem;
+        margin: 4rem 1rem 2rem;
+      }
+      .title {
+        font-size: 1.75rem;
+      }
+      .profile-img img {
+        width: 100px;
+        height: 100px;
+      }
+      .theme-toggle {
+        gap: 0.5rem;
+      }
+      .toggle-btn.active::after {
+        font-size: 0.65rem;
+        top: 120%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="intro">
+    <canvas id="snow"></canvas>
+    
+    <h1>press to continue!!!!!1!!</h1>
+  </div>
+
+  <div id="main-content" class="hidden">
+
+    <div id="particles-js"></div>
+
+    <div class="theme-toggle">
+      <div class="toggle-btn active" data-index="0" data-theme-class="o" title="Oreo"></div>
+      <div class="toggle-btn" data-index="1" data-theme-class="g" title="Giggles"></div>
+      <div class="toggle-btn" data-index="2" data-theme-class="b" title="Bigboi"></div>
+      <div class="toggle-btn" data-index="3" data-theme-class="t" title="Table"></div>
+      <div class="toggle-btn" data-index="4" data-theme-class="k" title="k"></div>
+    </div>
+
+    <div class="content-wrapper" id="content-wrapper">
+      <div class="section o active">
+        <div class="content-container">
+          <div class="profile-img"><img src="https://i.postimg.cc/J0xY66vR/image.png" onerror="this.src='https://placehold.co/120x120/ff3333/0d0c1d?text=OREO'" alt="Oreo pfp" /></div>
+          <h1 class="title">Oreo</h1>
+          <p class="description">Oreo is a really good friend of mine and he’s also like another brother to me and he’s very very easy man to rage bait lmao but jokes aside I love the guy a lot ( not in a gay way ) and yea</p>
+          <div class="discord-tag">WATCH MY TIKTOKS YOU NERD</div>
+        </div>
+      </div>
+      <div class="section g">
+        <div class="content-container">
+          <div class="profile-img"><img src="https://i.postimg.cc/pLfhgwk9/image.png" onerror="this.src='https://placehold.co/120x120/00ffff/0d0c1d?text=GIGGLES'" alt="Giggles pfp" /></div>
+          <h1 class="title">Giggles</h1>
+          <p class="description">Giggles is a huge fan of me he’s one of my BEST friends and just a funny guy in general he’s a really nice dude and easy to be friends with but also he’s a stinky guy and he’s just really cutie ( NOT GAY WAY !! ) but yea go add the guy he needs friends</p>
+          <div class="discord-tag">me rayden dont like giggles</div>
+        </div>
+      </div>
+      <div class="section b">
+        <div class="content-container">
+          <div class="profile-img"><img src="https://placehold.co/120x120/00ff8c/0d0c1d?text=no+pfp" onerror="this.src='https://placehold.co/120x120/00ff8c/0d0c1d?text=BIGBOI'" alt="Bigboi pfp" /></div>
+          <h1 class="title">Bigboi</h1>
+          <p class="description">Bigboi is one of my oldest deepest friends and he’s like a brother to me and idk what I would do without the guy he’s been there through my lows and highs and he’s just a great guy in general and it’s very easy to rage bait him lmao</p>
+          <div class="discord-tag">luv you bro &lt;3</div>
+        </div>
+      </div>
+      <div class="section t">
+        <div class="content-container">
+          <div class="profile-img"><img src="https://i.postimg.cc/jjGj2vMM/image.png" onerror="this.src='https://placehold.co/120x120/ff8c00/0d0c1d?text=TABLE'" alt="Table pfp" /></div>
+          <h1 class="title">Table</h1>
+          <p class="description">Table a nice guy even tho he could be mean sometimes but he’s really sweet and he helped me a lot and teached me some things about coding and making games and shit but yea table was like a brother to me but he’s like my best best friend</p>
+          <div class="discord-tag">my best best friend</div>
+        </div>
+      </div>
+      <div class="section k">
+        <div class="content-container">
+          <div class="profile-img"><img src="https://i.postimg.cc/k4npQPYt/image.png" onerror="this.src='https://placehold.co/120x120/ff007f/0d0c1d?text=K'" alt="k pfp" /></div>
+          <h1 class="title">k</h1>
+          <p class="description">Your a really sweet person and your a really really good friend to me and yea even tho there’s allegations of us that are maybe not true but yea ( she can be mean sometimes LIKE SPAMMING SOUNDBOARDS ) but otherwise she’s really nice and yea ( her brother is coolio )</p>
+          <div class="discord-tag">this guys girlfriend😭</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const introScreen = document.getElementById('intro');
+      const mainContent = document.getElementById('main-content');
+      const toggleButtons = document.querySelectorAll('.toggle-btn');
+      const sections = document.querySelectorAll('.section');
+      const root = document.documentElement;
+      const contentWrapper = document.getElementById('content-wrapper');
+
+      const canvas = document.getElementById('snow');
+      const ctx = canvas.getContext('2d');
+      let flakes = [];
+      let maxFlakes = 100;
+
+      class Flake {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.r = Math.random() * 2 + 0.5;
+          this.density = Math.random() + 0.5;
+          this.speed = Math.random() * 0.8 + 0.1;
+          this.angle = Math.random() * 360;
+        }
+
+        update() {
+          this.y += Math.cos(this.angle * Math.PI / 180) * this.speed + 1;
+          this.x += Math.sin(this.angle * Math.PI / 180) * 0.5;
+
+          if (this.y > canvas.height) {
+            this.y = -10;
+            this.x = Math.random() * canvas.width;
+          }
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2, false);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+          ctx.fill();
+        }
+      }
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        flakes = [];
+        for (let i = 0; i < maxFlakes; i++) {
+          flakes.push(new Flake());
+        }
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        flakes.forEach(flake => {
+          flake.update();
+          flake.draw();
+        });
+        if (!mainContent.classList.contains('hidden')) return;
+        requestAnimationFrame(drawSnow);
+      }
+
+      requestAnimationFrame(drawSnow);
+      
+      introScreen.addEventListener('click', () => {
+        introScreen.style.opacity = '0';
+        
+        mainContent.classList.remove('hidden');
+        
+        setTimeout(() => {
+          introScreen.classList.add('hidden');
+          mainContent.style.opacity = '1';
+
+          initParticles();
+        }, 1000); 
+      }, { once: true });
+
+      function initParticles() {
+        particlesJS('particles-js', {
+          "particles": {
+            "number": {
+              "value": 80,
+              "density": {
+                "enable": true,
+                "value_area": 800
+              }
+            },
+            "color": {
+              "value": "#ff3333"
+            },
+            "shape": {
+              "type": "circle",
+              "stroke": {
+                "width": 0,
+                "color": "#000000"
+              },
+              "polygon": {
+                "nb_sides": 5
+              }
+            },
+            "opacity": {
+              "value": 0.5,
+              "random": false,
+              "anim": {
+                "enable": false,
+                "speed": 1,
+                "opacity_min": 0.1,
+                "sync": false
+              }
+            },
+            "size": {
+              "value": 3,
+              "random": true,
+              "anim": {
+                "enable": false,
+                "speed": 40,
+                "size_min": 0.1,
+                "sync": false
+              }
+            },
+            "line_linked": {
+              "enable": true,
+              "distance": 150,
+              "color": "#00ffff",
+              "opacity": 0.4,
+              "width": 1
+            },
+            "move": {
+              "enable": true,
+              "speed": 6,
+              "direction": "none",
+              "random": false,
+              "straight": false,
+              "out_mode": "out",
+              "bounce": false,
+              "attract": {
+                "enable": false,
+                "rotateX": 600,
+                "rotateY": 1200
+              }
+            }
+          },
+          "interactivity": {
+            "detect_on": "canvas",
+            "events": {
+              "onhover": {
+                "enable": true,
+                "mode": "repulse"
+              },
+              "onclick": {
+                "enable": true,
+                "mode": "push"
+              },
+              "resize": true
+            },
+            "modes": {
+              "grab": {
+                "distance": 400,
+                "line_linked": {
+                  "opacity": 1
+                }
+              },
+              "bubble": {
+                "distance": 400,
+                "size": 40,
+                "duration": 2,
+                "opacity": 8,
+                "speed": 3
+              },
+              "repulse": {
+                "distance": 200,
+                "duration": 0.4
+              },
+              "push": {
+                "particles_nb": 4
+              },
+              "remove": {
+                "particles_nb": 2
+              }
+            }
+          },
+          "retina_detect": true
+        });
+      }
+
+      function setActiveTheme(themeClass) {
+        const tempDiv = document.createElement('div');
+        tempDiv.className = themeClass;
+        contentWrapper.appendChild(tempDiv);
+        const style = window.getComputedStyle(tempDiv);
+        const color = style.getPropertyValue('--primary-color').trim();
+        contentWrapper.removeChild(tempDiv);
+
+        if (color) {
+          root.style.setProperty('--primary-color', color);
+          if (window.pJSDom && window.pJSDom.length > 0) {
+            window.pJSDom[0].pJS.particles.color.value = color;
+            window.pJSDom[0].pJS.particles.line_linked.color = color;
+            window.pJSDom[0].pJS.fn.particlesRefresh();
+          }
+        }
+      }
+
+      function switchSection(index) {
+        const currentActive = document.querySelector('.section.active');
+        const targetSection = sections[index];
+
+        if (!targetSection || targetSection === currentActive) return;
+
+        toggleButtons.forEach(b => b.classList.remove('active'));
+        toggleButtons[index].classList.add('active');
+
+        const themeClass = toggleButtons[index].getAttribute('data-theme-class');
+        setActiveTheme(themeClass);
+
+        if (currentActive) {
+          currentActive.style.opacity = '0';
+          currentActive.style.transform = 'translateY(-20px)';
+          
+          setTimeout(() => {
+            currentActive.classList.remove('active'); 
+            
+            currentActive.style.opacity = '';
+            currentActive.style.transform = '';
+
+            targetSection.classList.add('active');
+
+          }, 500);
+
+        } else {
+            targetSection.classList.add('active');
+        }
+      }
+
+      toggleButtons.forEach((btn, index) => {
+        btn.addEventListener('click', () => switchSection(index));
+      });
+
+      setActiveTheme('o');
+    });
+  </script>
+</body>
+</html>
